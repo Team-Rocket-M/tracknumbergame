@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shield body (gold) -->
+    <path
+        android:fillColor="#F5C518"
+        android:pathData="M54,18 L78,28 L78,56 Q78,74 54,84 Q30,74 30,56 L30,28 Z" />
+
+    <!-- Shield inner border (dark green) -->
+    <path
+        android:fillColor="#1B3A2D"
+        android:pathData="M54,23 L73,32 L73,56 Q73,70 54,79 Q35,70 35,56 L35,32 Z" />
+
+    <!-- Shield centre chevron (gold) -->
+    <path
+        android:fillColor="#F5C518"
+        android:pathData="M54,35 L65,44 L54,68 L43,44 Z" />
+
+    <!-- Sword blade (light grey) — vertical through shield -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M52,14 L56,14 L56,86 L52,86 Z" />
+
+    <!-- Sword crossguard (gold) -->
+    <path
+        android:fillColor="#F5C518"
+        android:pathData="M38,48 L70,48 L70,54 L38,54 Z" />
+
+    <!-- Sword pommel (gold circle) -->
+    <path
+        android:fillColor="#F5C518"
+        android:pathData="M54,86 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+</vector>

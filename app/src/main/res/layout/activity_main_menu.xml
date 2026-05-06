@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="#232D3C">
+
+    <TextView
+        android:id="@+id/tvGameTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="EVONY RUNNER"
+        android:textColor="#FFD700"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tvHighScore"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Best Score: 0"
+        android:textColor="#AADDFF"
+        android:textSize="16sp"
+        android:layout_marginBottom="36dp"/>
+
+    <Button
+        android:id="@+id/btnPlay"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
+        android:text="PLAY"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnLevelSelect"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
+        android:text="LEVEL SELECT"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnTutorial"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
+        android:text="TUTORIAL"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnShop"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
+        android:text="SHOP"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="240dp"
+        android:layout_height="56dp"
+        android:text="SETTINGS"
+        android:textSize="18sp"/>
+
+</LinearLayout>
+

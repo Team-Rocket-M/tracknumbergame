@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "version": "1.0",
+    "date": "2026-05-04",
+    "player_model": "Character_Female_01",
+    "animation_library": "UAL1_Standard.glb",
+    "description": "Game state → animation clip name mappings for 3D runner gameplay"
+  },
+  "animation_clips": {
+    "idle": {
+      "clip_name": "idle",
+      "duration_ms": 1000,
+      "loop": true,
+      "priority": 1,
+      "description": "Player standing idle at start or between levels"
+    },
+    "run": {
+      "clip_name": "run",
+      "duration_ms": 667,
+      "loop": true,
+      "priority": 10,
+      "description": "Main animation: player running forward down the lane"
+    },
+    "strafe_left": {
+      "clip_name": "strafe_left",
+      "duration_ms": 600,
+      "loop": true,
+      "priority": 8,
+      "description": "Player strafing/moving to left lane"
+    },
+    "strafe_right": {
+      "clip_name": "strafe_right",
+      "duration_ms": 600,
+      "loop": true,
+      "priority": 8,
+      "description": "Player strafing/moving to right lane"
+    },
+    "jump": {
+      "clip_name": "jump",
+      "duration_ms": 800,
+      "loop": false,
+      "priority": 12,
+      "description": "Jump over obstacle or gate (optional)"
+    },
+    "hit_reaction": {
+      "clip_name": "hit_reaction",
+      "duration_ms": 400,
+      "loop": false,
+      "priority": 11,
+      "description": "Flinch/knockback animation when hit by negative gate"
+    },
+    "death": {
+      "clip_name": "death",
+      "duration_ms": 2000,
+      "loop": false,
+      "priority": 20,
+      "description": "Player death/defeat animation"
+    },
+    "victory": {
+      "clip_name": "victory",
+      "duration_ms": 2500,
+      "loop": false,
+      "priority": 20,
+      "description": "Player victory/celebration animation at level end"
+    },
+    "attack_1h": {
+      "clip_name": "attack_1h",
+      "duration_ms": 800,
+      "loop": false,
+      "priority": 15,
+      "description": "One-handed weapon attack (gun/sword swing)"
+    },
+    "attack_2h": {
+      "clip_name": "attack_2h",
+      "duration_ms": 1200,
+      "loop": false,
+      "priority": 15,
+      "description": "Two-handed weapon attack (rifle, heavy weapon)"
+    }
+  },
+  "game_states": {
+    "WAITING": {
+      "animation": "idle",
+      "blend_in_ms": 200,
+      "blend_out_ms": 200,
+      "notes": "Player waiting for level to start"
+    },
+    "RUNNING": {
+      "animation": "run",
+      "blend_in_ms": 100,
+      "blend_out_ms": 100,
+      "notes": "Core gameplay loop: running forward"
+    },
+    "STRAFE_LEFT": {
+      "animation": "strafe_left",
+      "blend_in_ms": 150,
+      "blend_out_ms": 150,
+      "notes": "Transitioning to left lane"
+    },
+    "STRAFE_RIGHT": {
+      "animation": "strafe_right",
+      "blend_in_ms": 150,
+      "blend_out_ms": 150,
+      "notes": "Transitioning to right lane"
+    },
+    "JUMPING": {
+      "animation": "jump",
+      "blend_in_ms": 50,
+      "blend_out_ms": 200,
+      "notes": "Jumping over hazard (advanced feature)"
+    },
+    "HIT": {
+      "animation": "hit_reaction",
+      "blend_in_ms": 0,
+      "blend_out_ms": 200,
+      "interrupt_current": true,
+      "post_animation": "run",
+      "notes": "Interrupted by gate collision; return to run after"
+    },
+    "DEFEATED": {
+      "animation": "death",
+      "blend_in_ms": 100,
+      "blend_out_ms": 0,
+      "loop_override": false,
+      "notes": "Game over; show results screen after animation ends"
+    },
+    "VICTORY": {
+      "animation": "victory",
+      "blend_in_ms": 200,
+      "blend_out_ms": 0,
+      "loop_override": false,
+      "notes": "Level complete; show results screen after animation ends"
+    },
+    "ATTACKING": {
+      "animation": "attack_1h",
+      "blend_in_ms": 50,
+      "blend_out_ms": 100,
+      "post_animation": "run",
+      "notes": "Melee/ranged attack during battle phase (advanced)"
+    }
+  },
+  "fallback_strategy": {
+    "description": "If an animation clip is not found, use fallback",
+    "default_fallback": "idle",
+    "per_state_fallback": {
+      "HIT": "hit_reaction",
+      "DEATH": "idle",
+      "VICTORY": "idle",
+      "ATTACKING": "run"
+    }
+  },
+  "notes": {
+    "blend_times": "Smooth transitions between animations; adjust if too slow/fast",
+    "interrupt_current": "Set to true if this animation should immediately interrupt the current one",
+    "post_animation": "Which animation to play after this one completes (if not looping)",
+    "loop_override": "Override the clip's native loop flag for this state",
+    "priority": "Higher priority animations interrupt lower-priority ones (20=highest)"
+  }
+}
+
